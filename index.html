@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Curriculum Exercises</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 2px solid #333; }
+        section { margin-bottom: 40px; padding: 15px; border-left: 5px solid #2ecc71; background: #fafafa; }
+        .activity, .acp { margin: 10px 0; padding: 10px; border: 1px dashed #ccc; }
+        .acp { border-left: 5px solid #e74c3c; background: #fff5f5; }
+        h2 { color: #2980b9; margin-top: 0; }
+        h3 { color: #d35400; font-size: 1.1em; }
+        pre { background: #272822; color: #f8f8f2; padding: 10px; overflow-x: auto; border-radius: 5px; }
+        .output-box { background: #eef; border: 1px solid #ccd; padding: 10px; font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JavaScript Course: All Activities & ACPs</h1>
+
+    <section>
+        <h2>Lesson 1: Introduction to JavaScript</h2>
+        
+        <div class="activity">
+            <h3>Activity 1: Syntax, Guide and Commenting</h3>
+            <p>Check the console (F12) to see the output.</p>
+            <script>
+                // This is a single line comment
+                /* This is a 
+                   multi-line comment */
+                console.log("Lesson 1: Syntax and Comments loaded.");
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 2: Variables</h3>
+            <div id="l1-a2" class="output-box"></div>
+            <script>
+                let name = "Student";
+                const age = 20;
+                document.getElementById('l1-a2').innerText = `Name: ${name}, Age: ${age}`;
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 3: Statements</h3>
+            <script>
+                let x = 10; let y = 5; let z = x + y; // Multiple statements on one line
+                console.log("Statement Result (z):", z);
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 4: Values and Types</h3>
+            <div id="l1-a4" class="output-box"></div>
+            <script>
+                let str = "Hello"; let num = 100; let bool = true;
+                document.getElementById('l1-a4').innerText = `${typeof str}, ${typeof num}, ${typeof bool}`;
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 5: Use of Operators</h3>
+            <div id="l1-a5" class="output-box"></div>
+            <script>
+                document.getElementById('l1-a5').innerText = "10 * 5 = " + (10 * 5);
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Simple Calculator</h3>
+            <input type="number" id="calc1" placeholder="Num 1">
+            <input type="number" id="calc2" placeholder="Num 2">
+            <button onclick="simpleCalc()">Add</button>
+            <p id="calc-res"></p>
+            <script>
+                function simpleCalc() {
+                    let n1 = parseFloat(document.getElementById('calc1').value);
+                    let n2 = parseFloat(document.getElementById('calc2').value);
+                    document.getElementById('calc-res').innerText = "Result: " + (n1 + n2);
+                }
+            </script>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lesson 2: Introduction to Functions</h2>
+        
+        <div class="activity">
+            <h3>Activity 1: Functions in JS</h3>
+            <div id="l2-a1" class="output-box"></div>
+            <script>
+                function greet() { return "Hello from Function!"; }
+                document.getElementById('l2-a1').innerText = greet();
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 2: Parameters & Optional Parameters</h3>
+            <div id="l2-a2" class="output-box"></div>
+            <script>
+                function welcome(user = "Guest") { return "Welcome, " + user; }
+                document.getElementById('l2-a2').innerText = welcome() + " | " + welcome("John");
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 3: Scope of Variables</h3>
+            <div id="l2-a3" class="output-box"></div>
+            <script>
+                let globalVar = "Global";
+                function scopeTest() {
+                    let localVar = "Local";
+                    return `Accessing: ${globalVar} and ${localVar}`;
+                }
+                document.getElementById('l2-a3').innerText = scopeTest();
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 4: Expression Function</h3>
+            <div id="l2-a4" class="output-box"></div>
+            <script>
+                const square = function(n) { return n * n; };
+                document.getElementById('l2-a4').innerText = "Square of 4: " + square(4);
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Multiplication using Functions</h3>
+            <div id="l2-acp" class="output-box"></div>
+            <script>
+                const multiply = (a, b) => a * b;
+                document.getElementById('l2-acp').innerText = "5 * 6 = " + multiply(5, 6);
+            </script>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lesson 3: Methods, Loops, and Switches</h2>
+        
+        <div class="activity">
+            <h3>Activity 1: Methods in JS</h3>
+            <div id="l3-a1" class="output-box"></div>
+            <script>
+                let text = "javascript";
+                document.getElementById('l3-a1').innerText = text.toUpperCase();
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 3: Loops in JS</h3>
+            <div id="l3-a3" class="output-box"></div>
+            <script>
+                let loopRes = "";
+                for(let i=1; i<=3; i++) { loopRes += i + " "; }
+                document.getElementById('l3-a3').innerText = "Count: " + loopRes;
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 4: Switch in JS</h3>
+            <div id="l3-a4" class="output-box"></div>
+            <script>
+                let day = 1; let dayName;
+                switch(day) {
+                    case 1: dayName = "Monday"; break;
+                    default: dayName = "Other";
+                }
+                document.getElementById('l3-a4').innerText = "Day 1 is: " + dayName;
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Methods and Loops</h3>
+            <div id="l3-acp" class="output-box"></div>
+            <script>
+                let fruits = ["apple", "banana"];
+                let res = "";
+                fruits.forEach(f => res += f.toUpperCase() + " ");
+                document.getElementById('l3-acp').innerText = res;
+            </script>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lesson 4: Introduction to Objects</h2>
+        
+        <div class="activity">
+            <h3>Activity 1: Objects in JS</h3>
+            <div id="l4-a1" class="output-box"></div>
+            <script>
+                const car = { brand: "Tesla", model: "S" };
+                document.getElementById('l4-a1').innerText = car.brand + " " + car.model;
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 3: Built-in Math Objects</h3>
+            <div id="l4-a3" class="output-box"></div>
+            <script>
+                document.getElementById('l4-a3').innerText = "PI: " + Math.PI.toFixed(2) + " | Round(4.7): " + Math.round(4.7);
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 4: Arguments Object</h3>
+            <div id="l4-a4" class="output-box"></div>
+            <script>
+                function showArgs() { return arguments.length; }
+                document.getElementById('l4-a4').innerText = "Args passed: " + showArgs(1, "A", true);
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Sum of Arguments</h3>
+            <div id="l4-acp" class="output-box"></div>
+            <script>
+                function sumAll() {
+                    let sum = 0;
+                    for(let i=0; i<arguments.length; i++) sum += arguments[i];
+                    return sum;
+                }
+                document.getElementById('l4-acp').innerText = "Sum of (10, 20, 30): " + sumAll(10, 20, 30);
+            </script>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lesson 5: Introduction to Array and Call Stack</h2>
+        
+        <div class="activity">
+            <h3>Activity 3: Array in JS</h3>
+            <div id="l5-a3" class="output-box"></div>
+            <script>
+                let colors = ["Red", "Green", "Blue"];
+                document.getElementById('l5-a3').innerText = "First Color: " + colors[0];
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 5: Call Stack</h3>
+            <p>Check console for call order.</p>
+            <script>
+                function first() { second(); console.log("First Finished"); }
+                function second() { console.log("Second Finished"); }
+                first();
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Object Data Structure and Array</h3>
+            <div id="l5-acp" class="output-box"></div>
+            <script>
+                let students = [{id: 1, name: "Alice"}, {id: 2, name: "Bob"}];
+                document.getElementById('l5-acp').innerText = "Student 2: " + students[1].name;
+            </script>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lesson 6: Introduction to HTML DOM</h2>
+        
+        <div class="activity">
+            <h3>Activity 1: HTML DOM</h3>
+            <p id="dom-text">Original Text</p>
+            <button onclick="changeText()">Change Text</button>
+            <script>
+                function changeText() {
+                    document.getElementById('dom-text').innerHTML = "<b>Text Changed via DOM!</b>";
+                }
+            </script>
+        </div>
+
+        <div class="activity">
+            <h3>Activity 4: Real-time Form Validation</h3>
+            <input type="text" id="userIn" placeholder="Type something..." onkeyup="validate()">
+            <span id="msg"></span>
+            <script>
+                function validate() {
+                    let val = document.getElementById('userIn').value;
+                    let msg = document.getElementById('msg');
+                    msg.innerText = val.length < 5 ? "Too short" : "Looks good!";
+                    msg.style.color = val.length < 5 ? "red" : "green";
+                }
+            </script>
+        </div>
+
+        <div class="acp">
+            <h3>ACP: Accessing Values with HTML DOM Structure</h3>
+            <div id="l6-acp">
+                <ul>
+                    <li class="item">HTML</li>
+                    <li class="item">CSS</li>
+                    <li class="item">JS</li>
+                </ul>
+            </div>
+            <button onclick="getItems()">Count List Items</button>
+            <p id="item-count"></p>
+            <script>
+                function getItems() {
+                    let items = document.getElementsByClassName('item');
+                    document.getElementById('item-count').innerText = "Total Items: " + items.length;
+                }
+            </script>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
